@@ -1,12 +1,6 @@
 const toast = document.querySelector("[data-toast]");
 const dialog = document.querySelector("[data-dialog]");
-const loginScreen = document.querySelector("[data-login-screen]");
 const appShell = document.querySelector("[data-app-shell]");
-const loginForm = document.querySelector("[data-login-form]");
-const loginEmail = document.querySelector("[data-login-email]");
-const loginPassword = document.querySelector("[data-login-password]");
-const profileDialog = document.querySelector("[data-profile-dialog]");
-const accountEmail = document.querySelector("[data-account-email]");
 const clientName = document.querySelector("[data-client-name]");
 const address = document.querySelector("[data-address]");
 const pageEyebrow = document.querySelector(".topbar .eyebrow");
@@ -320,109 +314,7 @@ function animateCounter(el, targetText, duration) {
   requestAnimationFrame(tick);
 }
 
-function updateNavLinks(email) {
-  document.querySelectorAll("[data-view]").forEach((link) => {
-    try {
-      const href = link.getAttribute("href");
-      if (!href) return;
-      
-      const parts = href.split("?");
-      const base = parts[0];
-      const query = parts[1] || "";
-      
-      const searchParams = new URLSearchParams(query);
-      if (email) {
-        searchParams.set("logged_in", "true");
-        searchParams.set("email", email);
-      } else {
-        searchParams.delete("logged_in");
-        searchParams.delete("email");
-      }
-      
-      const newQuery = searchParams.toString();
-      link.setAttribute("href", newQuery ? `${base}?${newQuery}` : base);
-    } catch (e) {
-      console.warn("Failed to update nav link:", link, e);
-    }
-  });
-}
 
-function showDashboard(email) {
-  console.log("showDashboard starting for email:", email);
-  try {
-    sessionStorage.setItem("solarScopeEmail", email);
-    console.log("Saved email to sessionStorage");
-  } catch (e) {
-    console.warn("sessionStorage is not available:", e);
-  }
-  
-  // Update browser history URL params to retain state on refresh
-  try {
-    const url = new URL(window.location.href);
-    url.searchParams.set("logged_in", "true");
-    url.searchParams.set("email", email);
-    window.history.replaceState({}, "", url.toString());
-    console.log("Updated history state:", url.toString());
-  } catch (e) {
-    console.warn("window.history.replaceState is not available:", e);
-  }
-
-  // Ensure navbar links propagate login parameters
-  updateNavLinks(email);
-  console.log("Updated navbar links with session parameters");
-
-  if (!currentPageFromUrl) {
-    console.log("currentPageFromUrl is falsy, redirecting to index.html");
-    window.location.href = `index.html?logged_in=true&email=${encodeURIComponent(email)}`;
-    return;
-  }
-  if (accountEmail) accountEmail.textContent = email;
-  if (loginScreen) {
-    loginScreen.classList.add("is-hidden");
-    console.log("Hid loginScreen");
-  }
-  if (appShell) {
-    appShell.classList.remove("is-hidden");
-    console.log("Showed appShell");
-  }
-  console.log("Calling renderPage for:", currentPageFromUrl);
-  renderPage(currentPageFromUrl, false);
-  showToast(`Signed in as ${email}.`);
-}
-
-function showLogin() {
-  try {
-    sessionStorage.removeItem("solarScopeEmail");
-  } catch (e) {
-    console.warn("sessionStorage is not available:", e);
-  }
-
-  // Clear query parameters from navigation links
-  updateNavLinks(null);
-
-  if (currentPageFromUrl) {
-    window.location.href = "index.html";
-    return;
-  }
-  
-  // Clear search parameters from current page
-  try {
-    const url = new URL(window.location.href);
-    url.searchParams.delete("logged_in");
-    url.searchParams.delete("email");
-    window.history.replaceState({}, "", url.toString());
-  } catch (e) {
-    console.warn("window.history.replaceState is not available:", e);
-  }
-
-  if (appShell) appShell.classList.add("is-hidden");
-  if (loginScreen) loginScreen.classList.remove("is-hidden");
-  if (profileDialog && profileDialog.open) {
-    profileDialog.close();
-  }
-  if (loginPassword) loginPassword.value = "";
-  showToast("Logged out.");
-}
 
 
 function renderMetrics(metrics) {
@@ -705,27 +597,7 @@ if (analyzeBtn) {
   });
 }
 
-if (loginForm) {
-  loginForm.addEventListener("submit", (event) => {
-    console.log("Login form submit event triggered. preventDefault called.");
-    event.preventDefault();
-    if (!loginForm.checkValidity()) {
-      console.log("Form validation failed.");
-      loginForm.reportValidity();
-      return;
-    }
-    const email = loginEmail ? loginEmail.value.trim() : "admin@solarscope.com";
-    console.log("Form validated. Email entered:", email);
-    showDashboard(email);
-  });
-}
 
-const forgotBtn = document.querySelector("[data-forgot]");
-if (forgotBtn) {
-  forgotBtn.addEventListener("click", () => {
-    showToast("Password reset link would be sent to your email in a connected backend.");
-  });
-}
 
 const runAnalysisBtn = document.querySelector("[data-run-analysis]");
 if (runAnalysisBtn) {
@@ -802,12 +674,7 @@ if (notificationsBtn) {
   });
 }
 
-const profileBtn = document.querySelector("[data-profile]");
-if (profileBtn) {
-  profileBtn.addEventListener("click", () => {
-    if (profileDialog) profileDialog.showModal();
-  });
-}
+
 
 const waitlistForm = document.querySelector("[data-waitlist-form]");
 if (waitlistForm) {
@@ -820,12 +687,7 @@ if (waitlistForm) {
   });
 }
 
-const logoutBtn = document.querySelector("[data-logout]");
-if (logoutBtn) {
-  logoutBtn.addEventListener("click", () => {
-    showLogin();
-  });
-}
+
 
 // Mobile navigation toggle handler
 const navToggle = document.querySelector(".mobile-nav-toggle");
@@ -837,71 +699,17 @@ if (navToggle && navbar) {
   });
 }
 
-// Check login and display status on load
+// Check and display correct dashboard page on load
 console.log("Executing onload check...");
-if (currentPageFromUrl) {
-  let email = null;
-  try {
-    email = sessionStorage.getItem("solarScopeEmail");
-    console.log("Retrieved email from sessionStorage:", email);
-  } catch (e) {
-    console.warn("sessionStorage is not available:", e);
-  }
-
-  const urlParams = new URLSearchParams(window.location.search);
-  const isUrlLoggedIn = urlParams.get("logged_in") === "true";
-  const urlEmail = urlParams.get("email");
-  console.log("URL params: isUrlLoggedIn =", isUrlLoggedIn, "urlEmail =", urlEmail);
-
-  if (email || isUrlLoggedIn || currentPageFromUrl !== "Home") {
-    const activeEmail = email || urlEmail || "admin@solarscope.com";
-    console.log("Session verified. Active email:", activeEmail);
-    
-    // Save email back to sessionStorage if it was in the URL but not in storage
-    if (urlEmail && !email) {
-      try {
-        sessionStorage.setItem("solarScopeEmail", urlEmail);
-        console.log("Saved URL email back to sessionStorage");
-      } catch (e) {
-        // ignore
-      }
-    }
-
-    // Persist session state across URL search params
-    updateNavLinks(activeEmail);
-
-    if (accountEmail) accountEmail.textContent = activeEmail;
-    if (loginScreen) {
-      loginScreen.classList.add("is-hidden");
-      console.log("Hid loginScreen");
-    }
-    if (appShell) {
-      appShell.classList.remove("is-hidden");
-      console.log("Showed appShell");
-    }
-    
-    document.querySelectorAll("[data-view]").forEach((item) => {
-      item.classList.toggle("active", item.dataset.view === currentPageFromUrl);
-    });
-    
-    console.log("Calling renderPage on load for:", currentPageFromUrl);
-    renderPage(currentPageFromUrl, false);
-  } else {
-    // Requires login (e.g. index.html when not logged in)
-    console.log("User not logged in. Showing login screen");
-    if (loginScreen) loginScreen.classList.remove("is-hidden");
-    if (appShell) appShell.classList.add("is-hidden");
-  }
-} else {
-  // If it's a completely unmapped file, just make sure app shell is visible if there's no login screen
-  console.log("Unmapped file path, showing app shell as fallback");
-  if (loginScreen) {
-    loginScreen.classList.remove("is-hidden");
-    if (appShell) appShell.classList.add("is-hidden");
-  } else {
-    if (appShell) appShell.classList.remove("is-hidden");
-  }
+if (appShell) {
+  appShell.classList.remove("is-hidden");
+  console.log("Showed appShell");
 }
+document.querySelectorAll("[data-view]").forEach((item) => {
+  item.classList.toggle("active", item.dataset.view === currentPageFromUrl);
+});
+console.log("Calling renderPage on load for:", currentPageFromUrl);
+renderPage(currentPageFromUrl, false);
 
 // ============================================
 // FEATURE ENHANCEMENTS v2.4
@@ -946,14 +754,5 @@ function setupScrollReveal() {
 // Run on initial load
 setupScrollReveal();
 
-// --- Login button pulse ---
-const _loginSubmitBtn = document.querySelector("[data-login-form] [type='submit']");
-if (_loginSubmitBtn) {
-  _loginSubmitBtn.classList.add("login-pulse");
-  // Stop pulse while typing
-  const _loginInputs = document.querySelectorAll("[data-login-email], [data-login-password]");
-  _loginInputs.forEach(inp => {
-    inp.addEventListener("focus", () => _loginSubmitBtn.classList.remove("login-pulse"));
-  });
-}
+
 

@@ -57,50 +57,11 @@
       </symbol>
     </svg>
 
-    <section class="login-screen" data-login-screen>
-      <div class="login-visual">
-        <span class="pill">Satellite solar intelligence</span>
-        <h1>Plan solar installs from imagery before the first site visit.</h1>
-        <p>
-          Sign in to review client sites, roof segments, solar potential, and proposal-ready reports.
-        </p>
-      </div>
-      <form class="login-card" data-login-form novalidate>
-        <a class="brand" href="index.html" aria-label="SolarScope home">
-          <span class="brand-mark"><svg><use href="#icon-logo"></use></svg></span>
-          <span>
-            <strong>SolarScope</strong>
-            <small>Satellite Planner</small>
-          </span>
-        </a>
-        <div>
-          <p class="eyebrow">Welcome back</p>
-          <h2>Login to dashboard</h2>
-        </div>
-        <label for="login-email">
-          Email address
-          <input id="login-email" name="email" data-login-email type="text" placeholder="admin@solarscope.com" required autocomplete="username" />
-        </label>
-        <label for="login-password">
-          Password
-          <input id="login-password" name="password" data-login-password type="password" placeholder="Enter password" required autocomplete="current-password" />
-        </label>
-        <div class="login-options">
-          <label class="check-row" for="remember-me">
-            <input id="remember-me" type="checkbox" checked />
-            Remember me
-          </label>
-          <button type="button" class="text-button" data-forgot>Forgot password?</button>
-        </div>
-        <button class="primary-button" type="submit">Sign In</button>
-        <p class="login-hint">Demo login accepts any email and password with 4+ characters.</p>
-      </form>
 
-    </section>
 
     <div class="toast" data-toast role="status" aria-live="polite"></div>
 
-    <div class="app-shell is-hidden" data-app-shell>
+    <div class="app-shell" data-app-shell>
       <header class="site-navbar" aria-label="Primary navigation">
         <a class="brand" href="#" aria-label="SolarScope home">
           <span class="brand-mark"><svg><use href="#icon-logo"></use></svg></span>
@@ -153,9 +114,7 @@
             <button class="icon-button" type="button" aria-label="Notifications" data-notifications>
               <svg><use href="#icon-bell"></use></svg>
             </button>
-            <button class="profile-button" type="button" aria-label="Open account menu" data-profile>
-              <svg><use href="#icon-user"></use></svg>
-            </button>
+
           </div>
         </header>
 
@@ -449,30 +408,7 @@
       </form>
     </dialog>
 
-    <dialog class="site-dialog" data-profile-dialog>
-      <form method="dialog" class="dialog-card">
-        <div class="section-heading">
-          <div>
-            <p class="eyebrow">Account</p>
-            <h3>Admin workspace</h3>
-          </div>
-          <button class="icon-button" value="cancel" aria-label="Close profile dialog">
-            <svg><use href="#icon-close"></use></svg>
-          </button>
-        </div>
-        <div class="account-panel">
-          <span class="profile-button"><svg><use href="#icon-user"></use></svg></span>
-          <div>
-            <strong data-account-email>admin@solarscope.com</strong>
-            <p>Solar consultant workspace</p>
-          </div>
-        </div>
-        <div class="dialog-actions">
-          <button class="secondary-button" value="cancel">Close</button>
-          <button class="primary-button" type="button" data-logout>Logout</button>
-        </div>
-      </form>
-    </dialog>
+
 
     <script src="script.js?v=2.5"></script>
   </body>

@@ -1,0 +1,301 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Client Reports | SolarScope Satellite Planner</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="styles.css?v=2.5" />
+  </head>
+  <body>
+    <svg class="svg-sprite" aria-hidden="true">
+      <symbol id="icon-home" viewBox="0 0 24 24">
+        <path d="M3 10.8 12 3l9 7.8v9.7a.5.5 0 0 1-.5.5H15v-6H9v6H3.5a.5.5 0 0 1-.5-.5v-9.7Z" />
+      </symbol>
+      <symbol id="icon-map" viewBox="0 0 24 24">
+        <path d="m9 18-6 3V6l6-3 6 3 6-3v15l-6 3-6-3Zm0-15v15m6-12v15" />
+      </symbol>
+      <symbol id="icon-sun" viewBox="0 0 24 24">
+        <path d="M12 8a4 4 0 1 1 0 8 4 4 0 0 1 0-8Zm0-5v2.5M12 18.5V21M4.2 4.2 6 6m12 12 1.8 1.8M3 12h2.5M18.5 12H21M4.2 19.8 6 18m12-12 1.8-1.8" />
+      </symbol>
+      <symbol id="icon-panels" viewBox="0 0 24 24">
+        <path d="M4 5h16v14H4V5Zm0 5h16M4 14h16M9.3 5v14M14.7 5v14" />
+      </symbol>
+      <symbol id="icon-report" viewBox="0 0 24 24">
+        <path d="M7 3h7l4 4v14H7V3Zm7 0v5h5M9.5 12h5M9.5 16h7" />
+      </symbol>
+      <symbol id="icon-search" viewBox="0 0 24 24">
+        <path d="m20 20-4.2-4.2M10.8 18a7.2 7.2 0 1 1 0-14.4 7.2 7.2 0 0 1 0 14.4Z" />
+      </symbol>
+      <symbol id="icon-bell" viewBox="0 0 24 24">
+        <path d="M18 9.8c0-3.3-2.1-5.8-6-5.8s-6 2.5-6 5.8V14l-2 3h16l-2-3V9.8ZM9.6 20a2.7 2.7 0 0 0 4.8 0" />
+      </symbol>
+      <symbol id="icon-shade" viewBox="0 0 24 24">
+        <path d="M12 3a9 9 0 1 0 9 9h-9V3Z" />
+      </symbol>
+      <symbol id="icon-grid" viewBox="0 0 24 24">
+        <path d="M4 4h16v16H4V4Zm0 5.3h16M4 14.7h16M9.3 4v16M14.7 4v16" />
+      </symbol>
+      <symbol id="icon-measure" viewBox="0 0 24 24">
+        <path d="M4 17 17 4l3 3L7 20l-3-3Zm3-3 3 3m0-6 3 3m0-6 3 3" />
+      </symbol>
+      <symbol id="icon-close" viewBox="0 0 24 24">
+        <path d="M6 6l12 12M18 6 6 18" />
+      </symbol>
+      <symbol id="icon-logo" viewBox="0 0 24 24">
+        <path d="M12 5.5a4.5 4.5 0 1 1 0 9 4.5 4.5 0 0 1 0-9Zm0-3v2M12 19.5v2M4.5 4.5 6 6M18 18l1.5 1.5M2.5 12h2M19.5 12h2M4.5 19.5 6 18M18 6l1.5-1.5" />
+        <path d="M5 16.5h14l-1.2 4h-11.6L5 16.5Z" />
+      </symbol>
+      <symbol id="icon-user" viewBox="0 0 24 24">
+        <path d="M12 12a4.2 4.2 0 1 0 0-8.4 4.2 4.2 0 0 0 0 8.4Z" />
+        <path d="M4.5 20.4c1.4-4 4-6 7.5-6s6.1 2 7.5 6" />
+      </symbol>
+    </svg>
+
+    <div class="app-shell" data-app-shell>
+      <header class="site-navbar" aria-label="Primary navigation">
+        <a class="brand" href="index.html" aria-label="SolarScope home">
+          <span class="brand-mark"><svg><use href="#icon-logo"></use></svg></span>
+          <span><strong>SolarScope</strong><small>Satellite Planner</small></span>
+        </a>
+
+        <button class="mobile-nav-toggle" aria-label="Toggle navigation" aria-expanded="false">
+          <span class="hamburger-line"></span>
+          <span class="hamburger-line"></span>
+          <span class="hamburger-line"></span>
+        </button>
+        <nav class="nav-list" data-nav-list>
+          <a class="nav-item" href="index.html" data-view="Home"><span class="icon"><svg><use href="#icon-home"></use></svg></span>Home</a>
+          <a class="nav-item" href="case-study.html" data-view="Case Study"><span class="icon"><svg><use href="#icon-map"></use></svg></span>Case Study</a>
+          <a class="nav-item" href="solar-potential.html" data-view="Solar Potential"><span class="icon"><svg><use href="#icon-sun"></use></svg></span>Solar Potential</a>
+          <a class="nav-item" href="roof-segments.html" data-view="Roof Segments"><span class="icon"><svg><use href="#icon-panels"></use></svg></span>Roof Segments</a>
+          <a class="nav-item active" href="client-reports.html" data-view="Client Reports"><span class="icon"><svg><use href="#icon-report"></use></svg></span>Client Reports</a>
+        </nav>
+        <div class="navbar-status">
+          <span class="status-dot"></span>
+          <strong>Live imagery ready</strong>
+        </div>
+      </header>
+
+      <main class="main">
+        <section class="hero-band">
+          <div class="hero-copy">
+            <span class="pill">Client Reports</span>
+            <h2>Generate Ready‑to‑Use Solar Reports for Every Client</h2>
+            <p>
+              Create detailed PDF reports with solar potential, roof analysis, and financial projections in seconds.
+            </p>
+            <div class="hero-actions">
+              <button class="primary-button" type="button" data-analyze>Create New Report</button>
+              <button class="secondary-button" type="button" data-export>View Sample Report</button>
+            </div>
+          </div>
+          <div class="hero-visual" aria-label="Solar reports compilation mockup">
+            <img
+              src="https://images.unsplash.com/photo-1454165804606-c3d57bc86b40?auto=format&fit=crop&w=1200&q=80"
+              alt="Workspace with report charts and analysis document"
+            />
+            <div class="scan-line"></div>
+            <div class="panel-zone zone-one">
+              <span>88% Ready</span>
+            </div>
+            <div class="panel-zone zone-two">
+              <span>100% PDF</span>
+            </div>
+          </div>
+        </section>
+
+        <section class="metric-grid" aria-label="Client Reports Summary">
+          <article class="metric-card">
+            <span class="metric-icon">▰</span>
+            <p>Draft reports</p>
+            <strong>4</strong>
+            <small>2 ready for client review</small>
+          </article>
+          <article class="metric-card">
+            <span class="metric-icon">↯</span>
+            <p>Avg approval time</p>
+            <strong>3.2 days</strong>
+            <small>Last 30 days metrics</small>
+          </article>
+          <article class="metric-card">
+            <span class="metric-icon">◒</span>
+            <p>PDF readiness</p>
+            <strong>88%</strong>
+            <small>Missing utility bill only</small>
+          </article>
+          <article class="metric-card">
+            <span class="metric-icon">☀</span>
+            <p>Proposal value</p>
+            <strong>$78.4k</strong>
+            <small>Estimated project size</small>
+          </article>
+        </section>
+
+        <section class="content-grid">
+          <article class="workspace">
+            <div class="section-heading">
+              <div>
+                <p class="eyebrow">Export queue</p>
+                <h3>Client Deliverables & Proposal Packages</h3>
+              </div>
+            </div>
+            
+            <div class="data-table">
+              <div class="table-row header">
+                <span>Client Name</span>
+                <span>Document Type</span>
+                <span>Readiness</span>
+                <span>Status</span>
+                <span>Actions</span>
+              </div>
+              <div class="table-row">
+                <strong>Riverside Commerce</strong>
+                <span>Proposal Summary</span>
+                <span>88%</span>
+                <span class="status-chip warning">Draft</span>
+                <span>
+                  <button class="primary-button small" type="button" data-export>Download PDF</button>
+                  <button class="secondary-button small" type="button">Share</button>
+                </span>
+              </div>
+              <div class="table-row">
+                <strong>Hillview School</strong>
+                <span>Survey Pack</span>
+                <span>72%</span>
+                <span class="status-chip warning">Draft</span>
+                <span>
+                  <button class="primary-button small" type="button" data-export>Download PDF</button>
+                  <button class="secondary-button small" type="button">Share</button>
+                </span>
+              </div>
+              <div class="table-row">
+                <strong>North Clinic</strong>
+                <span>ROI Summary</span>
+                <span>100%</span>
+                <span class="status-chip success">Sent</span>
+                <span>
+                  <button class="primary-button small" type="button" data-export>Download PDF</button>
+                  <button class="secondary-button small" type="button">Share</button>
+                </span>
+              </div>
+              <div class="table-row">
+                <strong>Sunset Manufacturing</strong>
+                <span>Full Proposal</span>
+                <span>100%</span>
+                <span class="status-chip success">Approved</span>
+                <span>
+                  <button class="primary-button small" type="button" data-export>Download PDF</button>
+                  <button class="secondary-button small" type="button">Share</button>
+                </span>
+              </div>
+            </div>
+          </article>
+
+          <aside class="insights">
+            <div class="section-heading compact">
+              <div>
+                <p class="eyebrow">Actions required</p>
+                <h3>Report Checklist</h3>
+              </div>
+            </div>
+            <div class="recommendation-list">
+              <article class="recommendation">
+                <span class="rank">1</span>
+                <div>
+                  <strong>Add utility bill for Riverside</strong>
+                  <p>Final ROI table needs the current tariff schedule uploaded.</p>
+                </div>
+              </article>
+              <article class="recommendation">
+                <span class="rank">2</span>
+                <div>
+                  <strong>Include canopy visual</strong>
+                  <p>Client requested visitor parking solar option rendering.</p>
+                </div>
+              </article>
+              <article class="recommendation">
+                <span class="rank">3</span>
+                <div>
+                  <strong>Send executive summary</strong>
+                  <p>Decision maker prefers a simplified one-page overview sheet.</p>
+                </div>
+              </article>
+            </div>
+          </aside>
+        </section>
+      </main>
+
+      <footer class="site-footer">
+        <div class="footer-grid">
+          <div class="footer-brand">
+            <a class="brand" href="index.html" aria-label="SolarScope home">
+              <span class="brand-mark"><svg><use href="#icon-logo"></use></svg></span>
+              <span>
+                <strong>SolarScope</strong>
+                <small>Satellite Planner</small>
+              </span>
+            </a>
+            <p>
+              The all-in-one satellite planning platform for solar installers,
+              energy consultants, and commercial property teams.
+            </p>
+            <div class="store-row">
+              <span>Get it on<br /><strong>Google Play</strong></span>
+              <span>Download on the<br /><strong>App Store</strong></span>
+            </div>
+          </div>
+
+          <div class="footer-column">
+            <strong>Product</strong>
+            <a href="index.html">Home</a>
+            <a href="solar-potential.html">Solar Potential</a>
+            <a href="client-reports.html">Reports</a>
+          </div>
+
+          <div class="footer-column">
+            <strong>Services</strong>
+            <a href="case-study.html">Case Study</a>
+            <a href="roof-segments.html">Roof Segments</a>
+            <a href="solar-potential.html">Energy Forecasting</a>
+          </div>
+
+          <div class="footer-column">
+            <strong>Company</strong>
+            <a href="#">About Us</a>
+            <a href="#">Blog</a>
+            <a href="#">Careers</a>
+            <a href="#">Press Kit</a>
+          </div>
+
+          <div class="footer-column">
+            <strong>Support</strong>
+            <a href="#">Help Centre</a>
+            <a href="#">Contact Us</a>
+            <a href="#">Privacy Policy</a>
+            <a href="#">Terms of Use</a>
+          </div>
+
+          <div class="footer-column">
+            <strong>Resource</strong>
+            <a href="#">Instagram</a>
+            <a href="#">Facebook</a>
+            <a href="#">Twitter</a>
+            <a href="#">LinkedIn</a>
+          </div>
+        </div>
+
+        <div class="footer-bottom">
+          <span>© 2026 SolarScope Pty Ltd. All rights reserved. ABN 12 345 678 901</span>
+          <span>
+            <a href="#">Terms of Service</a>
+            <a href="#">Privacy Policy</a>
+          </span>
+        </div>
+      </footer>
+    </div>
+    <script src="script.js?v=2.5"></script>
+  </body>
+</html>

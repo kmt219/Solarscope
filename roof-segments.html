@@ -1,0 +1,533 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Roof Segments | SolarScope Satellite Planner</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="styles.css?v=2.5" />
+    <style>
+      /* Roof Segments Grid */
+      .roof-segments-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+        gap: 24px;
+        margin-top: 24px;
+      }
+
+      .segment-card {
+        background: var(--panel);
+        border: 1px solid var(--line);
+        border-radius: 12px;
+        overflow: hidden;
+        box-shadow: 0 4px 20px rgba(10, 63, 42, 0.04);
+        transition: transform 0.2s, box-shadow 0.2s;
+      }
+
+      .segment-card:hover {
+        transform: translateY(-4px);
+        box-shadow: var(--shadow);
+      }
+
+      .segment-visual {
+        position: relative;
+        height: 160px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        overflow: hidden;
+        background-size: cover;
+        background-position: center;
+        background-color: var(--green-950);
+      }
+
+      .south-plane {
+        background-image: linear-gradient(rgba(8, 41, 31, 0.4), rgba(8, 41, 31, 0.4)), url('https://images.unsplash.com/photo-1508514177221-188b1cf16e9d?auto=format&fit=crop&w=600&q=80');
+      }
+      .west-plane {
+        background-image: linear-gradient(rgba(8, 41, 31, 0.4), rgba(8, 41, 31, 0.4)), url('https://images.unsplash.com/photo-1620038634493-27dc581335c0?auto=format&fit=crop&w=600&q=80');
+      }
+      .east-plane {
+        background-image: linear-gradient(rgba(8, 41, 31, 0.4), rgba(8, 41, 31, 0.4)), url('https://images.unsplash.com/photo-1613665813446-82a78c468a1d?auto=format&fit=crop&w=600&q=80');
+      }
+      .north-plane {
+        background-image: linear-gradient(rgba(8, 41, 31, 0.4), rgba(8, 41, 31, 0.4)), url('https://images.unsplash.com/photo-1540959733332-eab4deceeaf7?auto=format&fit=crop&w=600&q=80');
+      }
+
+      .panel-layout-preview {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 8px;
+        width: 70%;
+        padding: 12px;
+        background: rgba(255, 255, 255, 0.15);
+        backdrop-filter: blur(8px);
+        border-radius: 6px;
+        border: 1px solid rgba(255, 255, 255, 0.2);
+      }
+
+      .panel-layout-preview.shade-overlay {
+        background: rgba(8, 41, 31, 0.8);
+      }
+
+      .panel-box {
+        height: 20px;
+        border-radius: 2px;
+        background: rgba(255, 255, 255, 0.2);
+        border: 1px dashed rgba(255, 255, 255, 0.4);
+      }
+
+      .panel-box.active {
+        background: var(--green-500);
+        border: 1px solid var(--green-100);
+      }
+
+      .panel-box.warning {
+        background: #f59e0b;
+        border: 1px solid #fef3c7;
+      }
+
+      .panel-box.error {
+        background: #ef4444;
+        border: 1px solid #fee2e2;
+      }
+
+      .segment-badge {
+        position: absolute;
+        top: 12px;
+        right: 12px;
+        font-size: 0.75rem;
+        font-weight: 700;
+        padding: 4px 10px;
+        border-radius: 20px;
+        color: white;
+        backdrop-filter: blur(10px);
+      }
+
+      .segment-badge.success {
+        background: rgba(22, 160, 100, 0.9);
+      }
+
+      .segment-badge.warning {
+        background: rgba(245, 158, 11, 0.9);
+      }
+
+      .segment-badge.danger {
+        background: rgba(239, 68, 68, 0.9);
+      }
+
+      .segment-content {
+        padding: 20px;
+      }
+
+      .segment-content h4 {
+        margin: 0 0 16px;
+        color: var(--green-950);
+        font-size: 1.2rem;
+        font-weight: 700;
+      }
+
+      .segment-details {
+        display: flex;
+        flex-direction: column;
+        gap: 10px;
+        margin-bottom: 20px;
+      }
+
+      .detail-row {
+        display: flex;
+        justify-content: space-between;
+        font-size: 0.88rem;
+        border-bottom: 1px solid var(--line);
+        padding-bottom: 6px;
+      }
+
+      .detail-row span {
+        color: var(--muted);
+      }
+
+      .detail-row strong {
+        color: var(--green-950);
+      }
+
+      .detail-row strong.text-success {
+        color: var(--green-700);
+      }
+
+      .detail-row strong.text-warning {
+        color: #c2410c;
+      }
+
+      .detail-row strong.text-danger {
+        color: #b91c1c;
+      }
+
+      .segment-actions {
+        display: flex;
+        gap: 10px;
+      }
+
+      .segment-actions .primary-button {
+        flex: 1;
+      }
+    </style>
+  </head>
+  <body>
+    <svg class="svg-sprite" aria-hidden="true">
+      <symbol id="icon-home" viewBox="0 0 24 24">
+        <path d="M3 10.8 12 3l9 7.8v9.7a.5.5 0 0 1-.5.5H15v-6H9v6H3.5a.5.5 0 0 1-.5-.5v-9.7Z" />
+      </symbol>
+      <symbol id="icon-map" viewBox="0 0 24 24">
+        <path d="m9 18-6 3V6l6-3 6 3 6-3v15l-6 3-6-3Zm0-15v15m6-12v15" />
+      </symbol>
+      <symbol id="icon-sun" viewBox="0 0 24 24">
+        <path d="M12 8a4 4 0 1 1 0 8 4 4 0 0 1 0-8Zm0-5v2.5M12 18.5V21M4.2 4.2 6 6m12 12 1.8 1.8M3 12h2.5M18.5 12H21M4.2 19.8 6 18m12-12 1.8-1.8" />
+      </symbol>
+      <symbol id="icon-panels" viewBox="0 0 24 24">
+        <path d="M4 5h16v14H4V5Zm0 5h16M4 14h16M9.3 5v14M14.7 5v14" />
+      </symbol>
+      <symbol id="icon-report" viewBox="0 0 24 24">
+        <path d="M7 3h7l4 4v14H7V3Zm7 0v5h5M9.5 12h5M9.5 16h7" />
+      </symbol>
+      <symbol id="icon-search" viewBox="0 0 24 24">
+        <path d="m20 20-4.2-4.2M10.8 18a7.2 7.2 0 1 1 0-14.4 7.2 7.2 0 0 1 0 14.4Z" />
+      </symbol>
+      <symbol id="icon-bell" viewBox="0 0 24 24">
+        <path d="M18 9.8c0-3.3-2.1-5.8-6-5.8s-6 2.5-6 5.8V14l-2 3h16l-2-3V9.8ZM9.6 20a2.7 2.7 0 0 0 4.8 0" />
+      </symbol>
+      <symbol id="icon-shade" viewBox="0 0 24 24">
+        <path d="M12 3a9 9 0 1 0 9 9h-9V3Z" />
+      </symbol>
+      <symbol id="icon-grid" viewBox="0 0 24 24">
+        <path d="M4 4h16v16H4V4Zm0 5.3h16M4 14.7h16M9.3 4v16M14.7 4v16" />
+      </symbol>
+      <symbol id="icon-measure" viewBox="0 0 24 24">
+        <path d="M4 17 17 4l3 3L7 20l-3-3Zm3-3 3 3m0-6 3 3m0-6 3 3" />
+      </symbol>
+      <symbol id="icon-close" viewBox="0 0 24 24">
+        <path d="M6 6l12 12M18 6 6 18" />
+      </symbol>
+      <symbol id="icon-logo" viewBox="0 0 24 24">
+        <path d="M12 5.5a4.5 4.5 0 1 1 0 9 4.5 4.5 0 0 1 0-9Zm0-3v2M12 19.5v2M4.5 4.5 6 6M18 18l1.5 1.5M2.5 12h2M19.5 12h2M4.5 19.5 6 18M18 6l1.5-1.5" />
+        <path d="M5 16.5h14l-1.2 4h-11.6L5 16.5Z" />
+      </symbol>
+      <symbol id="icon-user" viewBox="0 0 24 24">
+        <path d="M12 12a4.2 4.2 0 1 0 0-8.4 4.2 4.2 0 0 0 0 8.4Z" />
+        <path d="M4.5 20.4c1.4-4 4-6 7.5-6s6.1 2 7.5 6" />
+      </symbol>
+    </svg>
+
+    <div class="app-shell" data-app-shell>
+      <header class="site-navbar" aria-label="Primary navigation">
+        <a class="brand" href="index.html" aria-label="SolarScope home">
+          <span class="brand-mark"><svg><use href="#icon-logo"></use></svg></span>
+          <span><strong>SolarScope</strong><small>Satellite Planner</small></span>
+        </a>
+
+        <button class="mobile-nav-toggle" aria-label="Toggle navigation" aria-expanded="false">
+          <span class="hamburger-line"></span>
+          <span class="hamburger-line"></span>
+          <span class="hamburger-line"></span>
+        </button>
+        <nav class="nav-list" data-nav-list>
+          <a class="nav-item" href="index.html" data-view="Home"><span class="icon"><svg><use href="#icon-home"></use></svg></span>Home</a>
+          <a class="nav-item" href="case-study.html" data-view="Case Study"><span class="icon"><svg><use href="#icon-map"></use></svg></span>Case Study</a>
+          <a class="nav-item" href="solar-potential.html" data-view="Solar Potential"><span class="icon"><svg><use href="#icon-sun"></use></svg></span>Solar Potential</a>
+          <a class="nav-item active" href="roof-segments.html" data-view="Roof Segments"><span class="icon"><svg><use href="#icon-panels"></use></svg></span>Roof Segments</a>
+          <a class="nav-item" href="client-reports.html" data-view="Client Reports"><span class="icon"><svg><use href="#icon-report"></use></svg></span>Client Reports</a>
+        </nav>
+        <div class="navbar-status">
+          <span class="status-dot"></span>
+          <strong>Live imagery ready</strong>
+        </div>
+      </header>
+
+      <main class="main">
+        <section class="hero-band">
+          <div class="hero-copy">
+            <span class="pill">Roof Segments</span>
+            <h2>Detailed Roof Analysis for Optimal Solar Placement</h2>
+            <p>
+              Visualize each roof segment, assess shading, and identify the most efficient zones for solar panels.
+            </p>
+            <div class="hero-actions">
+              <button class="primary-button" type="button" data-analyze>Explore Segments</button>
+              <button class="secondary-button" type="button" data-export>Download Segment Report</button>
+            </div>
+          </div>
+          <div class="hero-visual" aria-label="Satellite roof segment visualization mockup">
+            <img
+              src="https://images.unsplash.com/photo-1504917595217-d4dc5ebe6122?auto=format&fit=crop&w=1200&q=80"
+              alt="Aerial satellite style view of modern buildings layout"
+            />
+            <div class="scan-line"></div>
+            <div class="panel-zone zone-one">
+              <span>92% South</span>
+            </div>
+            <div class="panel-zone zone-two">
+              <span>81% West</span>
+            </div>
+          </div>
+        </section>
+
+        <section class="roof-segments-showcase" data-roof-segments-showcase aria-label="Roof Segments">
+          <div class="section-heading">
+            <div>
+              <p class="eyebrow">Active Site Analysis</p>
+              <h3>Riverside Commerce Park – Roof Planes Inventory</h3>
+            </div>
+          </div>
+          
+          <div class="roof-segments-grid" data-roof-segments-grid>
+            <!-- Card 1: Block A South -->
+            <article class="segment-card">
+              <div class="segment-visual south-plane">
+                <div class="panel-layout-preview">
+                  <span class="panel-box active"></span>
+                  <span class="panel-box active"></span>
+                  <span class="panel-box active"></span>
+                  <span class="panel-box active"></span>
+                  <span class="panel-box active"></span>
+                  <span class="panel-box active"></span>
+                </div>
+                <span class="segment-badge success">Primary Install Zone</span>
+              </div>
+              <div class="segment-content">
+                <h4>Block A South</h4>
+                <div class="segment-details">
+                  <div class="detail-row">
+                    <span>Orientation</span>
+                    <strong>South (180°)</strong>
+                  </div>
+                  <div class="detail-row">
+                    <span>Roof Pitch</span>
+                    <strong>18° (4/12 pitch)</strong>
+                  </div>
+                  <div class="detail-row">
+                    <span>Usable Area</span>
+                    <strong>620 sq ft</strong>
+                  </div>
+                  <div class="detail-row">
+                    <span>Shade-Free Score</span>
+                    <strong class="text-success">92%</strong>
+                  </div>
+                  <div class="detail-row">
+                    <span>Max Panels</span>
+                    <strong>28 Modules</strong>
+                  </div>
+                </div>
+                <div class="segment-actions">
+                  <button class="primary-button small">Optimize Layout</button>
+                  <button class="secondary-button small icon-only" aria-label="Settings"><svg><use href="#icon-grid"></use></svg></button>
+                </div>
+              </div>
+            </article>
+
+            <!-- Card 2: Block B West -->
+            <article class="segment-card">
+              <div class="segment-visual west-plane">
+                <div class="panel-layout-preview">
+                  <span class="panel-box active"></span>
+                  <span class="panel-box active"></span>
+                  <span class="panel-box active"></span>
+                  <span class="panel-box warning"></span>
+                  <span class="panel-box warning"></span>
+                  <span class="panel-box"></span>
+                </div>
+                <span class="segment-badge warning">Secondary Install Zone</span>
+              </div>
+              <div class="segment-content">
+                <h4>Block B West</h4>
+                <div class="segment-details">
+                  <div class="detail-row">
+                    <span>Orientation</span>
+                    <strong>West (270°)</strong>
+                  </div>
+                  <div class="detail-row">
+                    <span>Roof Pitch</span>
+                    <strong>24° (5/12 pitch)</strong>
+                  </div>
+                  <div class="detail-row">
+                    <span>Usable Area</span>
+                    <strong>410 sq ft</strong>
+                  </div>
+                  <div class="detail-row">
+                    <span>Shade-Free Score</span>
+                    <strong class="text-warning">81%</strong>
+                  </div>
+                  <div class="detail-row">
+                    <span>Max Panels</span>
+                    <strong>18 Modules</strong>
+                  </div>
+                </div>
+                <div class="segment-actions">
+                  <button class="primary-button small">Optimize Layout</button>
+                  <button class="secondary-button small icon-only" aria-label="Settings"><svg><use href="#icon-grid"></use></svg></button>
+                </div>
+              </div>
+            </article>
+
+            <!-- Card 3: Storage East -->
+            <article class="segment-card">
+              <div class="segment-visual east-plane">
+                <div class="panel-layout-preview">
+                  <span class="panel-box active"></span>
+                  <span class="panel-box active"></span>
+                  <span class="panel-box"></span>
+                  <span class="panel-box"></span>
+                  <span class="panel-box"></span>
+                  <span class="panel-box"></span>
+                </div>
+                <span class="segment-badge warning">Secondary Install Zone</span>
+              </div>
+              <div class="segment-content">
+                <h4>Storage East</h4>
+                <div class="segment-details">
+                  <div class="detail-row">
+                    <span>Orientation</span>
+                    <strong>East (90°)</strong>
+                  </div>
+                  <div class="detail-row">
+                    <span>Roof Pitch</span>
+                    <strong>15° (3/12 pitch)</strong>
+                  </div>
+                  <div class="detail-row">
+                    <span>Usable Area</span>
+                    <strong>320 sq ft</strong>
+                  </div>
+                  <div class="detail-row">
+                    <span>Shade-Free Score</span>
+                    <strong class="text-warning">76%</strong>
+                  </div>
+                  <div class="detail-row">
+                    <span>Max Panels</span>
+                    <strong>12 Modules</strong>
+                  </div>
+                </div>
+                <div class="segment-actions">
+                  <button class="primary-button small">Optimize Layout</button>
+                  <button class="secondary-button small icon-only" aria-label="Settings"><svg><use href="#icon-grid"></use></svg></button>
+                </div>
+              </div>
+            </article>
+
+            <!-- Card 4: Admin North -->
+            <article class="segment-card">
+              <div class="segment-visual north-plane">
+                <div class="panel-layout-preview">
+                  <span class="panel-box error"></span>
+                  <span class="panel-box error"></span>
+                  <span class="panel-box"></span>
+                  <span class="panel-box"></span>
+                  <span class="panel-box"></span>
+                  <span class="panel-box"></span>
+                </div>
+                <span class="segment-badge danger">Not Recommended</span>
+              </div>
+              <div class="segment-content">
+                <h4>Admin North</h4>
+                <div class="segment-details">
+                  <div class="detail-row">
+                    <span>Orientation</span>
+                    <strong>North (0°)</strong>
+                  </div>
+                  <div class="detail-row">
+                    <span>Roof Pitch</span>
+                    <strong>32° (8/12 pitch)</strong>
+                  </div>
+                  <div class="detail-row">
+                    <span>Usable Area</span>
+                    <strong>250 sq ft</strong>
+                  </div>
+                  <div class="detail-row">
+                    <span>Shade-Free Score</span>
+                    <strong class="text-danger">38%</strong>
+                  </div>
+                  <div class="detail-row">
+                    <span>Max Panels</span>
+                    <strong>0 Modules (Excluded)</strong>
+                  </div>
+                </div>
+                <div class="segment-actions">
+                  <button class="secondary-button small" disabled>Layout Locked</button>
+                  <button class="secondary-button small icon-only" disabled><svg><use href="#icon-grid"></use></svg></button>
+                </div>
+              </div>
+            </article>
+          </div>
+        </section>
+      </main>
+
+      <footer class="site-footer">
+        <div class="footer-grid">
+          <div class="footer-brand">
+            <a class="brand" href="index.html" aria-label="SolarScope home">
+              <span class="brand-mark"><svg><use href="#icon-logo"></use></svg></span>
+              <span>
+                <strong>SolarScope</strong>
+                <small>Satellite Planner</small>
+              </span>
+            </a>
+            <p>
+              The all-in-one satellite planning platform for solar installers,
+              energy consultants, and commercial property teams.
+            </p>
+            <div class="store-row">
+              <span>Get it on<br /><strong>Google Play</strong></span>
+              <span>Download on the<br /><strong>App Store</strong></span>
+            </div>
+          </div>
+
+          <div class="footer-column">
+            <strong>Product</strong>
+            <a href="index.html">Home</a>
+            <a href="solar-potential.html">Solar Potential</a>
+            <a href="client-reports.html">Reports</a>
+          </div>
+
+          <div class="footer-column">
+            <strong>Services</strong>
+            <a href="case-study.html">Case Study</a>
+            <a href="roof-segments.html">Roof Segments</a>
+            <a href="solar-potential.html">Energy Forecasting</a>
+          </div>
+
+          <div class="footer-column">
+            <strong>Company</strong>
+            <a href="#">About Us</a>
+            <a href="#">Blog</a>
+            <a href="#">Careers</a>
+            <a href="#">Press Kit</a>
+          </div>
+
+          <div class="footer-column">
+            <strong>Support</strong>
+            <a href="#">Help Centre</a>
+            <a href="#">Contact Us</a>
+            <a href="#">Privacy Policy</a>
+            <a href="#">Terms of Use</a>
+          </div>
+
+          <div class="footer-column">
+            <strong>Resource</strong>
+            <a href="#">Instagram</a>
+            <a href="#">Facebook</a>
+            <a href="#">Twitter</a>
+            <a href="#">LinkedIn</a>
+          </div>
+        </div>
+
+        <div class="footer-bottom">
+          <span>© 2026 SolarScope Pty Ltd. All rights reserved. ABN 12 345 678 901</span>
+          <span>
+            <a href="#">Terms of Service</a>
+            <a href="#">Privacy Policy</a>
+          </span>
+        </div>
+      </footer>
+    </div>
+    <script src="script.js?v=2.5"></script>
+  </body>
+</html>

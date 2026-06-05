@@ -1,0 +1,399 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Solar Potential | SolarScope Satellite Planner</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="styles.css?v=2.5" />
+    <style>
+      /* Monthly Bar Chart styles */
+      .monthly-chart-container {
+        padding: 24px;
+        background: white;
+        border-radius: 8px;
+        margin-top: 16px;
+        border: 1px solid var(--line);
+      }
+
+      .monthly-bar-chart {
+        display: flex;
+        justify-content: space-between;
+        align-items: flex-end;
+        height: 240px;
+        gap: 8px;
+        padding-bottom: 10px;
+        border-bottom: 1px solid var(--line);
+      }
+
+      .monthly-bar-item {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        flex: 1;
+        height: 100%;
+        justify-content: flex-end;
+        gap: 8px;
+      }
+
+      .monthly-bar-fill {
+        width: 100%;
+        max-width: 32px;
+        background: linear-gradient(180deg, var(--green-500), var(--green-700));
+        border-radius: 4px 4px 0 0;
+        transition: height 0.6s ease-in-out;
+        position: relative;
+      }
+
+      .monthly-bar-fill:hover {
+        background: var(--green-600);
+        box-shadow: 0 0 10px rgba(35, 201, 120, 0.4);
+      }
+
+      .monthly-bar-item span {
+        font-size: 0.75rem;
+        color: var(--muted);
+        font-weight: 600;
+      }
+
+      .full-width {
+        grid-column: 1 / -1 !important;
+      }
+    </style>
+  </head>
+  <body>
+    <svg class="svg-sprite" aria-hidden="true">
+      <symbol id="icon-home" viewBox="0 0 24 24">
+        <path d="M3 10.8 12 3l9 7.8v9.7a.5.5 0 0 1-.5.5H15v-6H9v6H3.5a.5.5 0 0 1-.5-.5v-9.7Z" />
+      </symbol>
+      <symbol id="icon-map" viewBox="0 0 24 24">
+        <path d="m9 18-6 3V6l6-3 6 3 6-3v15l-6 3-6-3Zm0-15v15m6-12v15" />
+      </symbol>
+      <symbol id="icon-sun" viewBox="0 0 24 24">
+        <path d="M12 8a4 4 0 1 1 0 8 4 4 0 0 1 0-8Zm0-5v2.5M12 18.5V21M4.2 4.2 6 6m12 12 1.8 1.8M3 12h2.5M18.5 12H21M4.2 19.8 6 18m12-12 1.8-1.8" />
+      </symbol>
+      <symbol id="icon-panels" viewBox="0 0 24 24">
+        <path d="M4 5h16v14H4V5Zm0 5h16M4 14h16M9.3 5v14M14.7 5v14" />
+      </symbol>
+      <symbol id="icon-report" viewBox="0 0 24 24">
+        <path d="M7 3h7l4 4v14H7V3Zm7 0v5h5M9.5 12h5M9.5 16h7" />
+      </symbol>
+      <symbol id="icon-search" viewBox="0 0 24 24">
+        <path d="m20 20-4.2-4.2M10.8 18a7.2 7.2 0 1 1 0-14.4 7.2 7.2 0 0 1 0 14.4Z" />
+      </symbol>
+      <symbol id="icon-bell" viewBox="0 0 24 24">
+        <path d="M18 9.8c0-3.3-2.1-5.8-6-5.8s-6 2.5-6 5.8V14l-2 3h16l-2-3V9.8ZM9.6 20a2.7 2.7 0 0 0 4.8 0" />
+      </symbol>
+      <symbol id="icon-shade" viewBox="0 0 24 24">
+        <path d="M12 3a9 9 0 1 0 9 9h-9V3Z" />
+      </symbol>
+      <symbol id="icon-grid" viewBox="0 0 24 24">
+        <path d="M4 4h16v16H4V4Zm0 5.3h16M4 14.7h16M9.3 4v16M14.7 4v16" />
+      </symbol>
+      <symbol id="icon-measure" viewBox="0 0 24 24">
+        <path d="M4 17 17 4l3 3L7 20l-3-3Zm3-3 3 3m0-6 3 3m0-6 3 3" />
+      </symbol>
+      <symbol id="icon-close" viewBox="0 0 24 24">
+        <path d="M6 6l12 12M18 6 6 18" />
+      </symbol>
+      <symbol id="icon-logo" viewBox="0 0 24 24">
+        <path d="M12 5.5a4.5 4.5 0 1 1 0 9 4.5 4.5 0 0 1 0-9Zm0-3v2M12 19.5v2M4.5 4.5 6 6M18 18l1.5 1.5M2.5 12h2M19.5 12h2M4.5 19.5 6 18M18 6l1.5-1.5" />
+        <path d="M5 16.5h14l-1.2 4h-11.6L5 16.5Z" />
+      </symbol>
+      <symbol id="icon-user" viewBox="0 0 24 24">
+        <path d="M12 12a4.2 4.2 0 1 0 0-8.4 4.2 4.2 0 0 0 0 8.4Z" />
+        <path d="M4.5 20.4c1.4-4 4-6 7.5-6s6.1 2 7.5 6" />
+      </symbol>
+    </svg>
+
+    <div class="app-shell" data-app-shell>
+      <header class="site-navbar" aria-label="Primary navigation">
+        <a class="brand" href="index.html" aria-label="SolarScope home">
+          <span class="brand-mark"><svg><use href="#icon-logo"></use></svg></span>
+          <span><strong>SolarScope</strong><small>Satellite Planner</small></span>
+        </a>
+
+        <button class="mobile-nav-toggle" aria-label="Toggle navigation" aria-expanded="false">
+          <span class="hamburger-line"></span>
+          <span class="hamburger-line"></span>
+          <span class="hamburger-line"></span>
+        </button>
+        <nav class="nav-list" data-nav-list>
+          <a class="nav-item" href="index.html" data-view="Home"><span class="icon"><svg><use href="#icon-home"></use></svg></span>Home</a>
+          <a class="nav-item" href="case-study.html" data-view="Case Study"><span class="icon"><svg><use href="#icon-map"></use></svg></span>Case Study</a>
+          <a class="nav-item active" href="solar-potential.html" data-view="Solar Potential"><span class="icon"><svg><use href="#icon-sun"></use></svg></span>Solar Potential</a>
+          <a class="nav-item" href="roof-segments.html" data-view="Roof Segments"><span class="icon"><svg><use href="#icon-panels"></use></svg></span>Roof Segments</a>
+          <a class="nav-item" href="client-reports.html" data-view="Client Reports"><span class="icon"><svg><use href="#icon-report"></use></svg></span>Client Reports</a>
+        </nav>
+        <div class="navbar-status">
+          <span class="status-dot"></span>
+          <strong>Live imagery ready</strong>
+        </div>
+      </header>
+
+      <main class="main">
+        <section class="hero-band">
+          <div class="hero-copy">
+            <span class="pill">Solar Potential</span>
+            <h2>Estimate Rooftop Solar Output with Precision</h2>
+            <p>
+              Leverage satellite imagery to forecast energy generation, evaluate shading, and plan optimal panel placement.
+            </p>
+            <div class="hero-actions">
+              <button class="primary-button" type="button" data-analyze>Run Potential Analysis</button>
+              <button class="secondary-button" type="button" data-export>Download Forecast Report</button>
+            </div>
+          </div>
+          <div class="hero-visual" aria-label="Solar output generation heatmap view">
+            <img
+              src="https://images.unsplash.com/photo-1508514177221-188b1cf16e9d?auto=format&fit=crop&w=1200&q=80"
+              alt="Solar panels array under vibrant direct sunlight"
+            />
+            <div class="scan-line"></div>
+            <div class="panel-zone zone-one">
+              <span>91% Conf.</span>
+            </div>
+            <div class="panel-zone zone-two">
+              <span>18.4 MWh</span>
+            </div>
+          </div>
+        </section>
+
+        <section class="metric-grid" aria-label="Solar Potential Metrics">
+          <article class="metric-card">
+            <span class="metric-icon">☀</span>
+            <p>Peak system size</p>
+            <strong>16.8 kW</strong>
+            <small>Premium mono panels</small>
+          </article>
+          <article class="metric-card">
+            <span class="metric-icon">↯</span>
+            <p>Annual savings</p>
+            <strong>$4,920</strong>
+            <small>Utility offset estimate</small>
+          </article>
+          <article class="metric-card">
+            <span class="metric-icon">◒</span>
+            <p>CO2 reduction</p>
+            <strong>13.1 tons</strong>
+            <small>Annual avoided emissions</small>
+          </article>
+          <article class="metric-card">
+            <span class="metric-icon">✓</span>
+            <p>Confidence</p>
+            <strong>91%</strong>
+            <small>Weather-normalized model</small>
+          </article>
+        </section>
+
+        <section class="content-grid">
+          <article class="workspace">
+            <div class="section-heading">
+              <div>
+                <p class="eyebrow">Solar Potential</p>
+                <h3>Monthly Production Forecast (MWh)</h3>
+              </div>
+            </div>
+            
+            <div class="monthly-chart-container">
+              <div class="monthly-bar-chart">
+                <div class="monthly-bar-item">
+                  <span class="monthly-bar-fill" style="height: 48%"></span>
+                  <span>Jan</span>
+                </div>
+                <div class="monthly-bar-item">
+                  <span class="monthly-bar-fill" style="height: 56%"></span>
+                  <span>Feb</span>
+                </div>
+                <div class="monthly-bar-item">
+                  <span class="monthly-bar-fill" style="height: 72%"></span>
+                  <span>Mar</span>
+                </div>
+                <div class="monthly-bar-item">
+                  <span class="monthly-bar-fill" style="height: 84%"></span>
+                  <span>Apr</span>
+                </div>
+                <div class="monthly-bar-item">
+                  <span class="monthly-bar-fill" style="height: 96%"></span>
+                  <span>May</span>
+                </div>
+                <div class="monthly-bar-item">
+                  <span class="monthly-bar-fill" style="height: 100%"></span>
+                  <span>Jun</span>
+                </div>
+                <div class="monthly-bar-item">
+                  <span class="monthly-bar-fill" style="height: 98%"></span>
+                  <span>Jul</span>
+                </div>
+                <div class="monthly-bar-item">
+                  <span class="monthly-bar-fill" style="height: 88%"></span>
+                  <span>Aug</span>
+                </div>
+                <div class="monthly-bar-item">
+                  <span class="monthly-bar-fill" style="height: 76%"></span>
+                  <span>Sep</span>
+                </div>
+                <div class="monthly-bar-item">
+                  <span class="monthly-bar-fill" style="height: 60%"></span>
+                  <span>Oct</span>
+                </div>
+                <div class="monthly-bar-item">
+                  <span class="monthly-bar-fill" style="height: 45%"></span>
+                  <span>Nov</span>
+                </div>
+                <div class="monthly-bar-item">
+                  <span class="monthly-bar-fill" style="height: 38%"></span>
+                  <span>Dec</span>
+                </div>
+              </div>
+            </div>
+          </article>
+          
+          <aside class="insights">
+            <div class="section-heading compact">
+              <div>
+                <p class="eyebrow">Key factors</p>
+                <h3>Optimization & Upside</h3>
+              </div>
+            </div>
+            <div class="recommendation-list">
+              <article class="recommendation">
+                <span class="rank">1</span>
+                <div>
+                  <strong>Use high-output modules</strong>
+                  <p>Best match for limited south-facing roof area to maximize yield.</p>
+                </div>
+              </article>
+              <article class="recommendation">
+                <span class="rank">2</span>
+                <div>
+                  <strong>Add inverter headroom</strong>
+                  <p>Supports future expansion of canopies or west planes.</p>
+                </div>
+              </article>
+              <article class="recommendation">
+                <span class="rank">3</span>
+                <div>
+                  <strong>Prioritize Block A</strong>
+                  <p>Highest irradiance zone with clean wiring pathways.</p>
+                </div>
+              </article>
+            </div>
+          </aside>
+        </section>
+
+        <section class="reference-grid">
+          <article class="feature-panel full-width">
+            <div class="section-heading">
+              <div>
+                <p class="eyebrow">Scenarios</p>
+                <h3>Rooftop Layout Comparisons</h3>
+              </div>
+            </div>
+            <div class="data-table">
+              <div class="table-row header">
+                <span>Scenario Name</span>
+                <span>Annual Output</span>
+                <span>Offset %</span>
+                <span>Status Badge</span>
+                <span>Actions</span>
+              </div>
+              <div class="table-row">
+                <strong>Conservative (South Only)</strong>
+                <span>14.9 MWh</span>
+                <span>76%</span>
+                <span class="status-chip warning">Low Risk</span>
+                <span><button class="secondary-button small" type="button">Select</button></span>
+              </div>
+              <div class="table-row">
+                <strong>Recommended (South + West)</strong>
+                <span>18.4 MWh</span>
+                <span>91%</span>
+                <span class="status-chip success">Best ROI</span>
+                <span><button class="primary-button small" type="button">Selected</button></span>
+              </div>
+              <div class="table-row">
+                <strong>Expanded (Includes Canopy)</strong>
+                <span>22.8 MWh</span>
+                <span>113%</span>
+                <span class="status-chip">High Yield</span>
+                <span><button class="secondary-button small" type="button">Select</button></span>
+              </div>
+            </div>
+          </article>
+        </section>
+      </main>
+
+      <footer class="site-footer">
+        <div class="footer-grid">
+          <div class="footer-brand">
+            <a class="brand" href="index.html" aria-label="SolarScope home">
+              <span class="brand-mark"><svg><use href="#icon-logo"></use></svg></span>
+              <span>
+                <strong>SolarScope</strong>
+                <small>Satellite Planner</small>
+              </span>
+            </a>
+            <p>
+              The all-in-one satellite planning platform for solar installers,
+              energy consultants, and commercial property teams.
+            </p>
+            <div class="store-row">
+              <span>Get it on<br /><strong>Google Play</strong></span>
+              <span>Download on the<br /><strong>App Store</strong></span>
+            </div>
+          </div>
+
+          <div class="footer-column">
+            <strong>Product</strong>
+            <a href="index.html">Home</a>
+            <a href="solar-potential.html">Solar Potential</a>
+            <a href="client-reports.html">Reports</a>
+          </div>
+
+          <div class="footer-column">
+            <strong>Services</strong>
+            <a href="case-study.html">Case Study</a>
+            <a href="roof-segments.html">Roof Segments</a>
+            <a href="solar-potential.html">Energy Forecasting</a>
+          </div>
+
+          <div class="footer-column">
+            <strong>Company</strong>
+            <a href="#">About Us</a>
+            <a href="#">Blog</a>
+            <a href="#">Careers</a>
+            <a href="#">Press Kit</a>
+          </div>
+
+          <div class="footer-column">
+            <strong>Support</strong>
+            <a href="#">Help Centre</a>
+            <a href="#">Contact Us</a>
+            <a href="#">Privacy Policy</a>
+            <a href="#">Terms of Use</a>
+          </div>
+
+          <div class="footer-column">
+            <strong>Resource</strong>
+            <a href="#">Instagram</a>
+            <a href="#">Facebook</a>
+            <a href="#">Twitter</a>
+            <a href="#">LinkedIn</a>
+          </div>
+        </div>
+
+        <div class="footer-bottom">
+          <span>© 2026 SolarScope Pty Ltd. All rights reserved. ABN 12 345 678 901</span>
+          <span>
+            <a href="#">Terms of Service</a>
+            <a href="#">Privacy Policy</a>
+          </span>
+        </div>
+      </footer>
+    </div>
+    <script src="script.js?v=2.5"></script>
+  </body>
+</html>
